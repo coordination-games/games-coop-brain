@@ -232,6 +232,50 @@ a.card:hover {
 }
 
 .card.upnext { border-left: 3px solid var(--hot); }
+.card.openq { border-left: 3px solid var(--hot); }
+
+/* track chip — a pip + a small mono label, used on work + decision cards */
+.trackchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+/* track filter row on the Work board */
+.trackfilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 8px;
+}
+
+.trackbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  background: var(--paper);
+  border: var(--hairline);
+  border-radius: 2px;
+  padding: 5px 10px 4px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.trackbtn:hover { border-color: var(--ink); }
+.trackbtn.on { border-color: var(--ink); background: var(--ink); color: var(--bone); }
+.trackbtn.on .hex-pip { background: var(--mint); }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }

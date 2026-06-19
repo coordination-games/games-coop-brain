@@ -19,7 +19,11 @@ export function Today() {
     .filter((n) => meta(n, 'status') !== 'scheduled')
     .sort(byMetaDesc('held_on'))
     .slice(0, 3)
-  const latestDecisions = [...decisions.notes].sort(byMetaDesc('decided_on')).slice(0, 4)
+  const openQ = decisions.notes.filter((n) => meta(n, 'status') === 'proposed')
+  const latestDecisions = [...decisions.notes]
+    .filter((n) => meta(n, 'status') !== 'proposed')
+    .sort(byMetaDesc('decided_on'))
+    .slice(0, 4)
   const err = work.error || meetings.error || decisions.error
 
   return (
@@ -53,13 +57,13 @@ export function Today() {
           <div className={`num ${p0.length ? 'hot' : ''}`}>{p0.length}</div>
           <div className="label mono-tag">p0 open</div>
         </Link>
+        <Link className="stat" to="/decisions">
+          <div className={`num ${openQ.length ? 'hot' : ''}`}>{openQ.length}</div>
+          <div className="label mono-tag">open questions</div>
+        </Link>
         <Link className="stat" to="/meetings">
           <div className="num">{meetings.notes.length}</div>
           <div className="label mono-tag">meetings</div>
-        </Link>
-        <Link className="stat" to="/decisions">
-          <div className="num">{decisions.notes.length}</div>
-          <div className="label mono-tag">decisions</div>
         </Link>
       </div>
 
